@@ -62,9 +62,9 @@ In the pipeline, the same steps run automatically. `buildspec.yaml` builds and p
 
 ## Key Takeaways
 
-- **One application definition, multiple environments.** A base Compose file with environment-specific overrides keeps the local and production configurations consistent and avoids drift.
-- **Network segmentation by design.** Separate frontend and backend networks ensure the database is never reachable from the public-facing tier, mirroring the subnet and security group boundaries used on AWS.
-- **Managed services for production readiness.** Replacing the containerised database with Amazon RDS and file-based credentials with AWS Secrets Manager adds durability, automated backups and centralised secret management.
+- A base Compose file with environment-specific overrides keeps the local and production configurations consistent and avoids drift.
+- Separate frontend and backend networks ensure the database is never reachable from the public-facing tier, mirroring the subnet and security group boundaries used on AWS.
+- Replacing the containerised database with Amazon RDS and file-based credentials with AWS Secrets Manager adds durability, automated backups and centralised secret management.
 
 ## Notes
 
