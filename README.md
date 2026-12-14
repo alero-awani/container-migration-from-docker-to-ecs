@@ -60,11 +60,11 @@ docker compose -f docker-compose.yaml -f docker-compose.prod.migrate.yaml -p <pr
 
 In the pipeline, the same steps run automatically. `buildspec.yaml` builds and pushes the images, then `deployspec.yaml` deploys them.
 
-## What I learned
+## Key Takeaways
 
-- Splitting a Compose file into a base file and environment overrides keeps local and production setups in sync.
-- Isolating networks in Compose (frontend and database never share a network) mirrors the subnet and security group design used on AWS.
-- Moving the database from a container to RDS and the password from a file to Secrets Manager is what makes a demo app production-ready.
+- **One application definition, multiple environments.** A base Compose file with environment-specific overrides keeps the local and production configurations consistent and avoids drift.
+- **Network segmentation by design.** Separate frontend and backend networks ensure the database is never reachable from the public-facing tier, mirroring the subnet and security group boundaries used on AWS.
+- **Managed services for production readiness.** Replacing the containerised database with Amazon RDS and file-based credentials with AWS Secrets Manager adds durability, automated backups and centralised secret management.
 
 ## Notes
 
